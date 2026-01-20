@@ -1,0 +1,13 @@
+# Extensiones de sistema
+.DS_Store
+Thumbs.db
+
+# Carpetas de configuración de editores
+.vscode/
+.idea/
+
+# Si en el futuro instalas librerías, esto las ignorará
+node_modules/
+
+# Archivos de entorno (donde guardarás contraseñas luego)
+.env
