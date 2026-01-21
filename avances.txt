@@ -1,0 +1,5 @@
+19/01 en v1-calculo-costo se trabajo en armado de js e index, para empezar a darle formato al prog, se avanzo en ingreso de datos por usuario, nombrar ambientes y darle tamaño.
+
+
+
+20/01 en v1.1 se mejoro visual de pagina, donde el prog presenta 3 paginas, se puede volver a la anterior. se agrego en 1ra pagina una comparativa de los tipos de construcción para que el usuario seleccione. en 2da pagina se le pide especificar plantas de la vivienda y sus diferentes ambientes. en 3er pagina, si el usuario selecciono standard o premium, puede agregar extras. 
