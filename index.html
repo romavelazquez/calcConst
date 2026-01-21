@@ -1,189 +1,128 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>Calculadora de Vivienda</title>
+  <meta charset="UTF-8">
+  <title>Diseño y Costo de Vivienda</title>
+  <script src="calc.js" defer></script>
 
-<style>
-  body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: #f2f4f8;
-    margin: 0;
-    padding: 0;
-  }
-
-  .app {
-    max-width: 950px;
-    margin: auto;
-    padding: 25px;
-  }
-
-  h2 {
-    text-align: center;
-    margin-bottom: 30px;
-  }
-
-  h3 {
-    margin-top: 25px;
-    border-bottom: 2px solid #ddd;
-    padding-bottom: 5px;
-  }
-
-  .card {
-    background: #fff;
-    padding: 20px;
-    margin-bottom: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0,0,0,.08);
-  }
-
-  label {
-    display: block;
-    margin-top: 10px;
-    font-weight: 600;
-  }
-
-  input, select {
-    width: 100%;
-    padding: 8px;
-    margin-top: 5px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-  }
-
-  button {
-    margin-top: 10px;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 6px;
-    background: #2c7be5;
-    color: white;
-    font-size: 15px;
-    cursor: pointer;
-  }
-
-  button:hover {
-    background: #1a68d1;
-  }
-
-  .btn-danger {
-    background: #dc3545;
-  }
-
-  ul {
-    list-style: none;
-    padding-left: 0;
-    margin-top: 10px;
-  }
-
-  li {
-    background: #f7f9fc;
-    margin-bottom: 6px;
-    padding: 8px;
-    border-radius: 5px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .resultado {
-    background: #e9f5ff;
-    border: 2px solid #2c7be5;
-    padding: 15px;
-    border-radius: 8px;
-    margin-top: 20px;
-  }
-
-  .resultado h3 {
-    margin-top: 0;
-    color: #2c7be5;
-  }
-
-  @media (min-width: 700px) {
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-  }
-</style>
+  <style>
+    body { font-family: Arial; background:#f2f2f2; padding:20px }
+    .card { background:#fff; padding:20px; border-radius:8px; margin-bottom:20px }
+    .hidden { display:none }
+    table { width:100%; border-collapse:collapse }
+    th,td { border:1px solid #ccc; padding:8px; text-align:center }
+    input,button,select { padding:6px; margin:5px }
+    .ambiente { background:#eef; padding:8px; margin-bottom:5px }
+    .plano { display:flex; gap:10px; flex-wrap:wrap }
+    .bloque { width:120px; height:70px; background:#cde; display:flex; align-items:center; justify-content:center }
+    h4 { margin-top:15px }
+    .info { color:#b00; font-weight:bold }
+  </style>
 </head>
 
 <body>
 
-<div class="app">
+<h1>Calculadora de Vivienda</h1>
 
-  <h2>🏠 Calculadora de Proyecto de Vivienda</h2>
+<!-- ============================= -->
+<!-- PÁGINA 1 - TIPO CONSTRUCCIÓN -->
+<!-- ============================= -->
+<div id="pagina1" class="card">
+  <h2>1️⃣ Tipo de construcción</h2>
 
-  <!-- CONSTRUCCION -->
-  <div class="card">
-    <h3>Tipo de construcción</h3>
+  <table>
+    <tr>
+      <th>Característica</th>
+      <th>Obra Gris</th>
+      <th>Standard</th>
+      <th>Premium</th>
+    </tr>
+    <tr><td>Pisos</td><td>—</td><td>Cerámica</td><td>Porcelanato</td></tr>
+    <tr><td>Grifería</td><td>—</td><td>Standard</td><td>Marca</td></tr>
+    <tr><td>USD / m²</td><td>900</td><td>1100</td><td>1500</td></tr>
+    <tr>
+      <td>Seleccionar</td>
+      <td><input type="radio" name="tipo" onclick="seleccionarTipo('gris')"></td>
+      <td><input type="radio" name="tipo" onclick="seleccionarTipo('standard')" checked></td>
+      <td><input type="radio" name="tipo" onclick="seleccionarTipo('premium')"></td>
+    </tr>
+  </table>
 
-    <label>Construcción</label>
-    <select id="tipoConstruccion">
-      <option value="gris">En gris</option>
-      <option value="standard">Standard</option>
-      <option value="premium">Premium</option>
-    </select>
-
-    <label>Grifería</label>
-    <select id="griferia">
-      <option value="0">Básica</option>
-      <option value="150">FV</option>
-      <option value="250">Hansgrohe</option>
-    </select>
-
-    <label>Pisos</label>
-    <select id="piso">
-      <option value="0">Cerámica estándar</option>
-      <option value="45">Piso flotante</option>
-      <option value="80">Porcelanato</option>
-    </select>
-  </div>
-
-  <!-- PLANTAS -->
-  <div class="card">
-    <h3>Cantidad de plantas</h3>
-    <select id="plantas" onchange="cambiarPlantas()">
-      <option value="1">Una planta</option>
-      <option value="2">Dos plantas</option>
-    </select>
-  </div>
-
-  <!-- AMBIENTES -->
-  <div class="grid">
-
-    <!-- PLANTA BAJA -->
-    <div class="card">
-      <h3>Planta Baja</h3>
-      <input id="nombreAmbiente1" placeholder="Ambiente">
-      <input id="largo1" type="number" placeholder="Largo (m)">
-      <input id="ancho1" type="number" placeholder="Ancho (m)">
-      <button onclick="agregarAmbiente(1)">Agregar ambiente</button>
-      <ul id="listaAmbientes1"></ul>
-    </div>
-
-    <!-- PLANTA ALTA -->
-    <div class="card" id="planta2" style="display:none;">
-      <h3>Planta Alta</h3>
-      <input id="nombreAmbiente2" placeholder="Ambiente">
-      <input id="largo2" type="number" placeholder="Largo (m)">
-      <input id="ancho2" type="number" placeholder="Ancho (m)">
-      <button onclick="agregarAmbiente(2)">Agregar ambiente</button>
-      <ul id="listaAmbientes2"></ul>
-    </div>
-
-  </div>
-
-  <!-- RESULTADO -->
-  <div class="card">
-    <button onclick="calcular()">Calcular costo total</button>
-
-    <div id="resultado" class="resultado"></div>
-  </div>
-
+  <button onclick="irPagina(2)">Continuar</button>
 </div>
 
-<script src="calc.js"></script>
+<!-- ============================= -->
+<!-- PÁGINA 2 - PLANTAS / AMBIENTES -->
+<!-- ============================= -->
+<div id="pagina2" class="card hidden">
+
+  <h2>2️⃣ Plantas y ambientes</h2>
+
+  <label>¿Cuántas plantas?</label>
+  <select onchange="definirPlantas(this.value)">
+    <option value="1">1 Planta</option>
+    <option value="2">2 Plantas</option>
+  </select>
+
+  <hr>
+
+  <h3>Agregar / Editar ambiente</h3>
+
+  <input id="nombre" placeholder="Nombre del ambiente">
+  <input id="largo" type="number" placeholder="Largo (m)">
+  <input id="ancho" type="number" placeholder="Ancho (m)">
+  <select id="plantaSelect"></select>
+
+  <button onclick="guardarAmbiente()">Guardar ambiente</button>
+
+  <hr>
+
+  <h4>Planta Baja</h4>
+  <div id="listaPB"></div>
+
+  <div id="seccionPA" class="hidden">
+    <h4>Planta Alta</h4>
+    <div id="listaPA"></div>
+  </div>
+
+  <p>
+    <strong>m² acumulados:</strong>
+    <span id="totalM2">0</span>
+    <span id="infoMinimo" class="info"></span>
+  </p>
+
+  <button onclick="irPagina(1)">⬅ Volver</button>
+  <button onclick="irPagina(3)">Continuar ➡</button>
+</div>
+
+<!-- ============================= -->
+<!-- PÁGINA 3 - EXTRAS / PLANO -->
+<!-- ============================= -->
+<div id="pagina3" class="card hidden">
+
+  <h2>3️⃣ Extras y plano</h2>
+
+  <div id="extras"></div>
+
+  <hr>
+
+  <h3>Plano visual</h3>
+
+  <h4>Planta Baja</h4>
+  <div class="plano" id="planoPB"></div>
+
+  <div id="planoPASeccion" class="hidden">
+    <h4>Planta Alta</h4>
+    <div class="plano" id="planoPA"></div>
+  </div>
+
+  <hr>
+
+  <button onclick="irPagina(2)">⬅ Volver</button>
+  <button onclick="calcularTotal()">Calcular costo</button>
+
+  <div id="resultado"></div>
+</div>
+
 </body>
 </html>
